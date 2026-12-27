@@ -37,6 +37,7 @@ button,input,select,textarea{font-family:inherit}
 .nav a{
   font-size:15px;font-weight:700;text-transform:uppercase;font-style:italic;
   color:var(--muted);letter-spacing:.1em;padding:6px 2px;position:relative;transition:color .2s;
+  white-space:nowrap;
 }
 .nav a:hover{color:#fff}
 .nav a.active{color:var(--red-2);text-shadow:0 0 12px var(--red-glow)}
@@ -178,7 +179,7 @@ button,input,select,textarea{font-family:inherit}
 .rank-table .pts,.rank-table .wins{text-align:right;font-weight:800}
 .rank-table .clan{font-weight:900;font-style:italic;letter-spacing:.08em}
 
-/* ============ ФОРМА И SELECT ============ */
+/* FORM */
 .field{
   display:flex;align-items:center;gap:10px;background:#0a0d11;
   border:1px solid var(--line-soft);padding:0 14px;margin-bottom:11px;transition:border-color .2s,box-shadow .2s;
@@ -191,7 +192,6 @@ button,input,select,textarea{font-family:inherit}
 .field textarea{min-height:96px;resize:vertical;padding-top:13px}
 .field input::placeholder,.field textarea::placeholder{color:var(--muted-2)}
 
-/* SELECT — убираем белый системный вид */
 .field select{
   background-color:#0a0d11;
   color:var(--txt);
@@ -204,29 +204,13 @@ button,input,select,textarea{font-family:inherit}
   background-position:right 2px center;
   padding-right:24px;
 }
-
-/* OPTION — чёрный фон, белый текст, тёмно-красный при наведении */
-.field select option{
-  background-color:#0a0d11;
-  color:#e9ecef;
-}
+.field select option{background-color:#0a0d11;color:#e9ecef}
 .field select option:hover,
 .field select option:focus,
-.field select option:checked{
-  background-color:var(--dark-red);
-  color:#ffffff;
-}
-
-/* Firefox */
+.field select option:checked{background-color:var(--dark-red);color:#fff}
 @-moz-document url-prefix(){
-  .field select option{
-    background-color:#0a0d11;
-    color:#e9ecef;
-  }
-  .field select option:checked{
-    background-color:var(--dark-red);
-    color:#fff;
-  }
+  .field select option{background-color:#0a0d11;color:#e9ecef}
+  .field select option:checked{background-color:var(--dark-red);color:#fff}
 }
 
 .form-foot{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:14px;flex-wrap:wrap}
@@ -302,10 +286,7 @@ button,input,select,textarea{font-family:inherit}
 .person .role{font-size:11px;color:var(--red-2);text-transform:uppercase;letter-spacing:.12em;margin:3px 0 7px}
 .person p{font-size:12px;color:var(--muted);line-height:1.45}
 .person .btn{margin-top:10px}
-.portrait{
-  width:100%;aspect-ratio:1/1;object-fit:cover;border:1px solid var(--line);
-  filter:saturate(.85) contrast(1.1);
-}
+.portrait{width:100%;aspect-ratio:1/1;object-fit:cover;border:1px solid var(--line);filter:saturate(.85) contrast(1.1)}
 .avatar-ph{
   width:96px;height:96px;flex:0 0 96px;border:1px solid var(--line);
   display:flex;align-items:center;justify-content:center;
@@ -335,16 +316,82 @@ button,input,select,textarea{font-family:inherit}
 .footer-soc a:hover{border-color:var(--red);color:#fff;background:rgba(225,6,0,.2)}
 .footer-soc svg{width:16px;height:16px}
 
-/* RESPONSIVE */
+/* ================= АДАПТИВ ================= */
+
 @media(max-width:1200px){
-  .g-6{grid-template-columns:repeat(3,1fr)} .g-5{grid-template-columns:repeat(3,1fr)}
-  .timeline{grid-template-columns:repeat(3,1fr)} .timeline::before,.tl-item::before{display:none}
+  .g-6{grid-template-columns:repeat(3,1fr)}
+  .g-5{grid-template-columns:repeat(3,1fr)}
+  .timeline{grid-template-columns:repeat(3,1fr)}
+  .timeline::before,.tl-item::before{display:none}
 }
+
 @media(max-width:900px){
-  .nav{display:none}
+  .header-inner{padding:0 16px;height:64px;gap:16px}
+  .logo img{height:28px}
+
+  /* Шапка листается вбок */
+  .nav{
+    flex:1;
+    justify-content:flex-start;
+    gap:18px;
+    overflow-x:auto;
+    overflow-y:hidden;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+    padding:4px 0;
+  }
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{font-size:13px;letter-spacing:.08em;padding:6px 0}
+
+  .hero{min-height:380px}
+  .hero-content{padding:40px 18px 40px}
+  .hero-big{min-height:520px}
+  .hero-sub{font-size:14px}
+  .hero-big .tagline{letter-spacing:.3em;font-size:12px}
+
+  .wrap{padding:0 16px}
+  .section{padding:18px 0 0}
+
   .g-2,.g-3,.g-4,.g-3-2{grid-template-columns:1fr}
   .g-5,.g-6{grid-template-columns:repeat(2,1fr)}
   .steps,.timeline{grid-template-columns:repeat(2,1fr)}
   .gallery{grid-template-columns:repeat(3,1fr)}
-  .hero{min-height:440px}
+
+  .panel{padding:18px 16px}
+  .panel-head{flex-direction:column;gap:10px;align-items:flex-start}
+  .card-img{min-height:170px}
+
+  /* Инлайн-сетки, которые не покрыты классами */
+  [style*="grid-template-columns"]{grid-template-columns:1fr !important}
+  [style*="1.35fr 1fr"]{grid-template-columns:1fr !important}
+  [style*="1fr 1.65fr"]{grid-template-columns:1fr !important}
+  [style*="1.25fr 1fr"]{grid-template-columns:1fr !important}
+  [style*="1fr 1.35fr"]{grid-template-columns:1fr !important}
+
+  .rank-table{display:block;overflow-x:auto;white-space:nowrap;font-size:12.5px}
+
+  .person{flex-direction:column;align-items:flex-start}
+  .person img,.avatar-ph{width:80px;height:80px;flex:0 0 80px}
+
+  .footer-inner{flex-direction:column;text-align:center;gap:12px}
+}
+
+@media(max-width:520px){
+  .nav{gap:14px}
+  .nav a{font-size:12px}
+  .g-5,.g-6{grid-template-columns:1fr 1fr}
+  .gallery{grid-template-columns:repeat(2,1fr)}
+  .steps,.timeline{grid-template-columns:1fr}
+  .hero{min-height:320px}
+  .hero-content{padding:30px 14px}
+  .hero h1{font-size:32px}
+  .hero-big{min-height:440px}
+  .hero-big .logo-xl{font-size:54px}
+  .panel{padding:16px 14px}
+  .btn{padding:9px 14px;font-size:11px}
+  .btn-sm{padding:7px 11px;font-size:11px}
+  .card-title{font-size:14px}
+  .tile{padding:16px 10px}
+  .stat b{font-size:22px}
+  .modal,.games-modal,.lightbox-inner{padding:18px 16px}
 }

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Игры и турниры — ICLLIT</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.games-modal-overlay{position:fixed;inset:0;z-index:999;background:rgba(3,4,6,.86);backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:20px}
+.games-modal-overlay.open{display:flex}
+.games-modal{position:relative;max-width:720px;width:100%;max-height:90vh;overflow-y:auto;background:linear-gradient(180deg,#101318,#0d1014);border:1px solid var(--red);box-shadow:0 0 40px rgba(225,6,0,.35);padding:26px 28px 24px;clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)}
+.games-modal::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--red);box-shadow:0 0 14px var(--red-glow)}
+.games-modal-close{position:absolute;top:12px;right:16px;z-index:3;background:rgba(10,12,16,.7);border:1px solid var(--line);color:var(--muted);font-size:22px;line-height:1;width:34px;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:color .2s,border-color .2s}
+.games-modal-close:hover{color:#fff;border-color:var(--red)}
+.games-modal .panel-title{margin-bottom:10px}
+.games-modal-list{margin-top:14px;display:grid;gap:10px}
+.games-modal-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:12px 14px;background:rgba(10,12,16,.7);border:1px solid var(--line-soft);flex-wrap:wrap}
+.games-modal-row h4{font-size:14px;font-weight:800;font-style:italic;text-transform:uppercase;letter-spacing:.05em}
+.games-modal-row p{font-size:12px;color:var(--muted);margin-top:4px}
+.games-modal-actions{display:flex;gap:8px;flex-wrap:wrap}
+.season-badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;font-style:italic;letter-spacing:.1em;color:var(--red-2);border:1px solid rgba(225,6,0,.5);background:rgba(225,6,0,.12);padding:6px 12px;transform:skewX(-12deg)}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <a class="logo" href="index.html"><img src="assets/logo/logo-text.jpg" alt="Логотип ICLLIT"></a>
+    <nav class="nav">
+      <a href="index.html">Главная</a>
+      <a href="history.html">История</a>
+      <a href="patent.html">Патент</a>
+      <a href="rules.html">Правила</a>
+      <a href="chats.html">Чаты</a>
+      <a href="games.html" class="active">Игры</a>
+      <a href="contacts.html">Контакты</a>
+      <a href="admin.html">Администрация</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-bg" style="background-image:url('assets/bg/bg-car-bridge.jpg')"></div>
+  <div class="hero-content">
+    <div class="hero-kicker">ICLLIT <b>/</b> UNDERGROUND MOTOR SOCIETY</div>
+    <h1>Игры и <span>турниры</span></h1>
+    <p class="hero-sub">Соревнование. Возможность проявить себя. Путь к победе.</p>
+    <a href="#tournaments" class="btn">Участвовать в турнирах <span class="arrow">→</span></a>
+  </div>
+</section>
+
+<div class="wrap section">
+
+  <div class="grid" style="grid-template-columns:1.35fr 1fr;gap:18px;align-items:stretch" id="tournaments">
+    <article class="panel">
+      <div class="panel-head">
+        <div>
+          <div class="panel-title">Ближайшие турниры</div>
+          <p class="panel-desc">Актуальные соревнования ICLLIT. Прими участие и докажи своё мастерство.</p>
+        </div>
+        <button type="button" class="btn btn-sm" id="allTournamentsBtn">Все турниры <span class="arrow">→</span></button>
+      </div>
+      <div class="grid g-3" style="gap:12px">
+        <div class="card-img" style="min-height:200px">
+          <span class="card-badge">Турнир</span>
+          <img src="assets/bg/bg-car-drift.jpg" alt="ICLLIT CUP — Street Rivals">
+          <div class="card-title" style="font-size:14px">ICLLIT CUP: STREET RIVALS</div>
+          <a href="https://t.me/gesvhe" target="_blank" rel="noopener" class="btn btn-sm" style="margin-top:10px;width:max-content">Записаться <span class="arrow">→</span></a>
+        </div>
+        <div class="card-img" style="min-height:200px">
+          <span class="card-badge">Турнир</span>
+          <img src="assets/bg/bg-street-wet.jpg" alt="Night League S2">
+          <div class="card-title" style="font-size:14px">NIGHT LEAGUE S2</div>
+          <a href="https://t.me/gesvhe" target="_blank" rel="noopener" class="btn btn-sm" style="margin-top:10px;width:max-content">Записаться <span class="arrow">→</span></a>
+        </div>
+        <div class="card-img" style="min-height:200px">
+          <span class="card-badge">Турнир</span>
+          <img src="assets/bg/bg-duo-parking.jpg" alt="Clan War: ICLLIT">
+          <div class="card-title" style="font-size:14px">CLAN WAR: ICLLIT</div>
+          <a href="https://t.me/gesvhe" target="_blank" rel="noopener" class="btn btn-sm" style="margin-top:10px;width:max-content">Записаться <span class="arrow">→</span></a>
+        </div>
+      </div>
+    </article>
+
+    <article class="panel">
+      <div class="panel-head">
+        <div>
+          <div class="panel-title">Рейтинг</div>
+          <p class="panel-desc">Топ сообществ по результатам сезона.</p>
+        </div>
+        <span class="season-badge">СЕЗОН S2</span>
+      </div>
+      <table class="rank-table">
+        <thead><tr><th>#</th><th>КЛАН</th><th style="text-align:right">ОЧКИ</th><th style="text-align:right">ПОБЕДЫ</th></tr></thead>
+        <tbody>
+          <tr><td class="num top">🥇 1</td><td class="clan">ICLLIT</td><td class="pts">12 840</td><td class="wins">37</td></tr>
+          <tr><td class="num">🥈 2</td><td class="clan">DRFT</td><td class="pts">10 920</td><td class="wins">32</td></tr>
+          <tr><td class="num">🥉 3</td><td class="clan">RIFT</td><td class="pts">9 760</td><td class="wins">29</td></tr>
+          <tr><td class="num">4</td><td class="clan">GRIP</td><td class="pts">8 430</td><td class="wins">26</td></tr>
+          <tr><td class="num">5</td><td class="clan">RAY</td><td class="pts">7 980</td><td class="wins">24</td></tr>
+        </tbody>
+      </table>
+    </article>
+  </div>
+
+  <div class="grid g-2" style="margin-top:18px">
+    <article class="panel">
+      <div class="panel-head">
+        <div>
+          <div class="panel-title">Игровые режимы и дисциплины</div>
+          <p class="panel-desc">Направления соревнований в ICLLIT. Выбирай стиль, собирай команду, побеждай.</p>
+        </div>
+        <button type="button" class="btn btn-sm" id="allModesBtn">Все режимы <span class="arrow">→</span></button>
+      </div>
+      <div class="grid g-5" style="gap:8px">
+        <div class="card-img" style="min-height:150px;padding:12px"><img src="assets/bg/bg-street-wet.jpg" alt="Гонки"><div class="card-title" style="font-size:13px">Гонки</div><p class="card-text" style="font-size:11px">Скорость, трассы, контроль.</p></div>
+        <div class="card-img" style="min-height:150px;padding:12px"><img src="assets/bg/bg-car-drift.jpg" alt="Дрифт"><div class="card-title" style="font-size:13px">Дрифт</div><p class="card-text" style="font-size:11px">Угол, стиль, точность.</p></div>
+        <div class="card-img" style="min-height:150px;padding:12px"><img src="assets/bg/bg-parking.jpg" alt="Тайм-атака"><div class="card-title" style="font-size:13px">Тайм-атака</div><p class="card-text" style="font-size:11px">Личный результат и рекорды.</p></div>
+        <div class="card-img" style="min-height:150px;padding:12px"><img src="assets/bg/bg-bridge.jpg" alt="Клановые битвы"><div class="card-title" style="font-size:13px">Клановые битвы</div><p class="card-text" style="font-size:11px">Командные заезды и турниры.</p></div>
+        <div class="card-img" style="min-height:150px;padding:12px"><img src="assets/bg/bg-dark-location.jpg" alt="Спец. ивенты"><div class="card-title" style="font-size:13px">Спец. ивенты</div><p class="card-text" style="font-size:11px">Уникальные форматы.</p></div>
+      </div>
+    </article>
+
+    <article class="card-img" style="min-height:260px">
+      <span class="card-badge">Главный турнир</span>
+      <img src="assets/bg/bg-city-01.jpg" alt="ICLLIT Grand Prix — главный турнир сезона">
+      <div class="card-title" style="font-size:18px">ICLLIT GRAND PRIX</div>
+      <p class="card-text">Главный турнир сезона. Лучшие кланы. Один титул.</p>
+      <a href="https://t.me/gesvhe" target="_blank" rel="noopener" class="btn btn-sm" style="margin-top:12px;width:max-content">Участвовать <span class="arrow">→</span></a>
+    </article>
+  </div>
+
+  <article class="panel" style="margin-top:18px">
+    <div class="panel-head">
+      <div>
+        <div class="panel-title">Достижения и награды</div>
+        <p class="panel-desc">Зарабатывай достижения в играх и турнирах. Получай награды, статус и уникальные ресурсы.</p>
+      </div>
+    </div>
+    <div class="grid g-6" style="margin-top:16px;gap:8px">
+      <div class="tile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 01-10 0V4z"/></svg><h4>Победитель турнира</h4><p>1-е место в официальном турнире ICLLIT.</p></div>
+      <div class="tile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 4l7 5 7-5v13H5V4z"/></svg><h4>Серия побед</h4><p>5 побед подряд в любых режимах.</p></div>
+      <div class="tile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="8" r="3"/><circle cx="16" cy="9" r="2.5"/></svg><h4>Верный клану</h4><p>Участие в 3+ клановых ивентах сезона.</p></div>
+      <div class="tile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2a10 10 0 110 20 10 10 0 010-20zM12 6v6l4 2"/></svg><h4>Мастер скорости</h4><p>Топ-10 в тайм-атаке сезона.</p></div>
+      <div class="tile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12c4-8 12-8 16 0-4 8-12 8-16 0z"/></svg><h4>Дрифт-эксперт</h4><p>Призовое место в дрифт-турнире.</p></div>
+      <div class="tile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1 3-6z"/></svg><h4>Легенда ICLLIT</h4><p>Особый статус за вклад в развитие сообщества.</p></div>
+    </div>
+  </article>
+
+</div>
+
+<!-- МОДАЛКА: ВСЕ ТУРНИРЫ -->
+<div class="games-modal-overlay" id="allTournamentsModal">
+  <div class="games-modal">
+    <button type="button" class="games-modal-close" aria-label="Закрыть">×</button>
+    <div class="panel-title">Все турниры</div>
+    <p class="panel-desc">Список турниров ICLLIT. Запись — через основателя KXAVIOR.</p>
+    <div class="games-modal-list">
+      <div class="games-modal-row">
+        <div><h4>ICLLIT CUP: STREET RIVALS</h4><p>Командный турнир 5v5.</p></div>
+        <div class="games-modal-actions">
+          <a href="https://t.me/gesvhe" target="_blank" rel="noopener" class="btn btn-sm">Написать KXAVIOR <span class="arrow">→</span></a>
+        </div>
+      </div>
+      <div class="games-modal-row">
+        <div><h4>NIGHT LEAGUE S2</h4><p>Ночная лига 3v3.</p></div>
+        <div class="games-modal-actions">
+          <a href="https://t.me/gesvhe" target="_blank" rel="noopener" class="btn btn-sm">Написать KXAVIOR <span class="arrow">→</span></a>
+        </div>
+      </div>
+      <div class="games-modal-row">
+        <div><h4>CLAN WAR: ICLLIT</h4><p>Клановая война 8v8.</p></div>
+        <div class="games-modal-actions">
+          <a href="https://t.me/gesvhe" target="_blank" rel="noopener" class="btn btn-sm">Написать KXAVIOR <span class="arrow">→</span></a>
+        </div>
+      </div>
+      <div class="games-modal-row">
+        <div><h4>ICLLIT GRAND PRIX</h4><p>Главный турнир сезона.</p></div>
+        <div class="games-modal-actions">
+          <a href="https://t.me/gesvhe" target="_blank" rel="noopener" class="btn btn-sm">Написать KXAVIOR <span class="arrow">→</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- МОДАЛКА: ВСЕ РЕЖИМЫ -->
+<div class="games-modal-overlay" id="allModesModal">
+  <div class="games-modal">
+    <button type="button" class="games-modal-close" aria-label="Закрыть">×</button>
+    <div class="panel-title">Все игровые режимы</div>
+    <p class="panel-desc">Дисциплины и форматы, доступные участникам ICLLIT.</p>
+    <div class="games-modal-list">
+      <div class="games-modal-row"><div><h4>Гонки</h4><p>Скорость, трассы, контроль.</p></div></div>
+      <div class="games-modal-row"><div><h4>Дрифт</h4><p>Угол, стиль, точность.</p></div></div>
+      <div class="games-modal-row"><div><h4>Тайм-атака</h4><p>Личный результат и рекорды.</p></div></div>
+      <div class="games-modal-row"><div><h4>Клановые битвы</h4><p>Командные заезды и турниры.</p></div></div>
+      <div class="games-modal-row"><div><h4>Спец. ивенты</h4><p>Уникальные форматы.</p></div></div>
+      <div class="games-modal-row"><div><h4>Драг</h4><p>Короткая дистанция, реакция и разгон.</p></div></div>
+      <div class="games-modal-row"><div><h4>Кольцо</h4><p>Кольцевые гонки на выносливость.</p></div></div>
+      <div class="games-modal-row"><div><h4>Ночной спринт</h4><p>Городские короткие заезды.</p></div></div>
+      <div class="games-modal-row"><div><h4>Эстафета</h4><p>Командные заезды с передачей.</p></div></div>
+      <div class="games-modal-row"><div><h4>Парные вызовы</h4><p>Дуэли 1v1.</p></div></div>
+    </div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <a class="logo" href="index.html"><img src="assets/logo/logo-text.jpg" alt="Логотип ICLLIT"></a>
+    <span class="footer-meta">FOUNDED BY KXAVIOR CALDERIS &amp; MANUEL TORRO SAEZ</span>
+    <span class="footer-meta">THE NIGHT HAS NO MASTER.</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+function setupModal(btnId, modalId) {
+  const btn = document.getElementById(btnId);
+  const modal = document.getElementById(modalId);
+  if (!btn || !modal) return;
+
+  btn.addEventListener('click', () => modal.classList.add('open'));
+  modal.addEventListener('click', e => { if (e.target === modal) modal.classList.remove('open'); });
+  const closeBtn = modal.querySelector('.games-modal-close');
+  if (closeBtn) closeBtn.addEventListener('click', () => modal.classList.remove('open'));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') modal.classList.remove('open'); });
+}
+
+setupModal('allTournamentsBtn', 'allTournamentsModal');
+setupModal('allModesBtn', 'allModesModal');
+</script>
+</body>
+</html>

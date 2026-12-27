@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Патент клана — ICLLIT</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+/* Лайтбокс для просмотра фото */
+.lightbox{
+  position:fixed;inset:0;z-index:1000;
+  background:rgba(3,4,6,.92);backdrop-filter:blur(6px);
+  display:none;align-items:center;justify-content:center;padding:30px;
+}
+.lightbox.open{display:flex}
+.lightbox-inner{
+  position:relative;max-width:1100px;width:100%;
+  background:linear-gradient(180deg,#101318,#0d1014);
+  border:1px solid var(--red);
+  box-shadow:0 0 50px rgba(225,6,0,.4);
+  padding:16px;
+  clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px);
+}
+.lightbox-inner img{
+  width:100%;max-height:75vh;object-fit:contain;display:block;
+  border:1px solid var(--line);background:#0a0c10;
+}
+.lightbox-caption{
+  margin-top:12px;font-size:13px;color:var(--muted);text-align:center;
+}
+.lightbox-close{
+  position:absolute;top:-14px;right:-14px;z-index:2;
+  width:36px;height:36px;border:1px solid var(--red);
+  background:#0a0c10;color:#fff;font-size:22px;line-height:1;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+}
+.lightbox-close:hover{background:var(--red)}
+.lightbox img{cursor:zoom-in}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <a class="logo" href="index.html"><img src="assets/logo/logo-text.jpg" alt="Логотип ICLLIT"></a>
+    <nav class="nav">
+      <a href="index.html">Главная</a>
+      <a href="history.html">История</a>
+      <a href="patent.html" class="active">Патент</a>
+      <a href="rules.html">Правила</a>
+      <a href="chats.html">Чаты</a>
+      <a href="games.html">Игры</a>
+      <a href="contacts.html">Контакты</a>
+      <a href="admin.html">Администрация</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-bg" style="background-image:url('assets/logo/sign-red.jpg')"></div>
+  <div class="hero-content">
+    <div class="hero-kicker">ICLLIT <b>/</b> UNDERGROUND MOTOR SOCIETY</div>
+    <h1>Патент <span>клана</span></h1>
+    <p class="hero-sub">Символика, идентичность и смысл ICLLIT — значение знака, его элементы и ценности, которые он несёт.</p>
+    <a href="#protected" class="btn">Узнать значение <span class="arrow">→</span></a>
+  </div>
+</section>
+
+<div class="wrap section" id="protected">
+
+  <div class="grid g-2">
+    <article class="panel">
+      <div class="panel-title">Патент клана ICLLIT</div>
+      <p class="panel-desc" style="margin-bottom:10px"><b>Дата утверждения: 27.12.2026</b></p>
+      <p class="panel-desc">Сегодняшним днём мы официально утверждаем за собой исключительное право на применение указанных названий, а также графических элементов и символики клана ICLLIT. Воспроизведение тождественного визуального образа без предварительного получения разрешения от основателей запрещено.</p>
+    </article>
+
+    <article class="panel">
+      <div class="panel-title">Защищённые наименования</div>
+      <p class="panel-desc">Наименования и графические элементы, закреплённые за кланом ICLLIT.</p>
+      <div class="grid g-4" style="margin-top:16px;gap:8px">
+        <div class="tile"><h4>ICLLIT</h4></div>
+        <div class="tile"><h4>GRIP</h4></div>
+        <div class="tile"><h4>RIFT</h4></div>
+        <div class="tile"><h4>DRFT</h4></div>
+      </div>
+    </article>
+  </div>
+
+  <div class="grid" style="grid-template-columns:1fr 1.35fr;gap:18px;align-items:stretch;margin-top:18px">
+    <article class="panel" style="display:flex;flex-direction:column">
+      <div class="panel-title">Патент на символику</div>
+      <p class="panel-desc">Красный знак ICLLIT — официальный символ клана. Любое использование знака, его пропорций, цветовой системы и шрифтов вне клана допускается только с прямого разрешения основателей.</p>
+      <div style="flex:1;display:flex;align-items:center;justify-content:center;margin-top:18px">
+        <img src="assets/logo/sign-red.jpg" alt="Официальный красный знак ICLLIT"
+             style="width:100%;max-height:420px;object-fit:contain;border:1px solid var(--line);background:#0a0c10">
+      </div>
+    </article>
+
+    <article class="panel">
+      <div class="panel-title">Элементы символа</div>
+      <p class="panel-desc">Конструкция знака неслучайна. Каждый элемент отражает часть смысла ICLLIT.</p>
+      <div class="grid g-3" style="margin-top:16px;gap:10px">
+        <div class="card-img" style="min-height:240px;padding:12px">
+          <img src="assets/logo/sign-line.jpg" alt="Восходящая линия знака">
+          <div class="card-title" style="font-size:13px">Восходящая линия</div>
+          <p class="card-text" style="font-size:11.5px">Движение вперёд, рост, развитие.</p>
+        </div>
+        <div class="card-img" style="min-height:240px;padding:12px">
+          <img src="assets/logo/sign-solid.jpg" alt="Единый контур знака">
+          <div class="card-title" style="font-size:13px">Единый контур</div>
+          <p class="card-text" style="font-size:11.5px">Связь участников, сила сообщества.</p>
+        </div>
+        <div class="card-img" style="min-height:240px;padding:12px">
+          <img src="assets/logo/sign-outline.jpg" alt="Красный акцент знака">
+          <div class="card-title" style="font-size:13px">Красный акцент</div>
+          <p class="card-text" style="font-size:11.5px">Энергия, скорость, страсть.</p>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div class="grid g-2" style="margin-top:18px">
+    <article class="panel">
+      <div class="panel-title">Патент на название клана</div>
+      <p class="panel-desc">Название <b>ICLLIT</b> и его производные закреплены за кланом навсегда. Использование имени, логотипа и подзаголовка <b>UNDERGROUND MOTOR SOCIETY</b> без разрешения основателей считается нарушением целостности структуры.</p>
+    </article>
+
+    <article class="panel">
+      <div class="panel-title">Патент на названия чатов</div>
+      <p class="panel-desc">Названия трёх чатов — <b>GRIP</b>, <b>RIFT</b>, <b>DRFT</b> — являются неотъемлемой частью идентичности ICLLIT и защищены наравне с символом и именем клана.</p>
+      <div class="grid g-3" style="margin-top:16px;gap:8px">
+        <div class="tile"><h4>GRIP</h4></div>
+        <div class="tile"><h4>RIFT</h4></div>
+        <div class="tile"><h4>DRFT</h4></div>
+      </div>
+    </article>
+  </div>
+
+  <article class="panel" style="margin-top:18px;border-color:var(--red)">
+    <div class="panel-title" style="color:var(--red-2)">Мы не терпим подделок</div>
+    <p class="panel-desc" style="color:var(--txt)">Использование символов, шрифтов и цветовых систем клана ICLLIT без прямого дозволения владельцев считается нарушением целостности структуры и влечёт за собой последствия.</p>
+    <div style="margin-top:16px;display:flex;gap:12px;flex-wrap:wrap">
+      <a href="rules.html" class="btn btn-sm">К правилам клана <span class="arrow">→</span></a>
+      <a href="contacts.html" class="btn btn-sm btn-ghost">Запросить разрешение <span class="arrow">→</span></a>
+    </div>
+  </article>
+
+  <div class="grid g-2" style="margin-top:18px">
+    <article class="card-img" style="min-height:260px">
+      <img src="assets/bg/bg-duo-back.jpg" alt="Парень в куртке ICLLIT — смысл знака">
+      <div class="card-title">Смысл знака</div>
+      <p class="card-text">Знак ICLLIT — это отражение нашей сути. Он объединяет культуру скорости, уважение к дисциплине, стремление к развитию и верность сообществу.</p>
+    </article>
+
+    <article class="panel">
+      <div class="panel-title">Ценности и значение</div>
+      <p class="panel-desc">Смысл, который стоит за символом, в конкретных ценностях клана.</p>
+      <div class="grid g-5" style="margin-top:16px;gap:8px">
+        <div class="tile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2a10 10 0 110 20 10 10 0 010-20zM12 6v6l4 2"/></svg><h4>Скорость</h4><p>Движение и прогресс.</p></div>
+        <div class="tile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="8" r="3"/><circle cx="16" cy="9" r="2.5"/></svg><h4>Единство</h4><p>Сила сообщества.</p></div>
+        <div class="tile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/></svg><h4>Дисциплина</h4><p>Порядок и правила.</p></div>
+        <div class="tile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19V5M4 19h16M7 15l4-5 3 3 5-7"/></svg><h4>Развитие</h4><p>Рост участников.</p></div>
+        <div class="tile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22c4 0 7-3 7-7 0-4-3-6-3-9 0-2-2-4-4-4S8 4 8 6c0 3-3 5-3 9 0 4 3 7 7 7z"/></svg><h4>Страсть</h4><p>Любовь к авто и культуре.</p></div>
+      </div>
+    </article>
+  </div>
+
+  <!-- СИМВОЛИКА ПРИМЕНЯЕТСЯ -->
+  <article class="panel" style="margin-top:18px">
+    <div class="panel-head">
+      <div>
+        <div class="panel-title">Символика применяется:</div>
+        <p class="panel-desc">Знак ICLLIT — ключевой элемент нашей идентичности. Используется в атрибутике, мерче, на автомобилях и в цифровой среде.</p>
+      </div>
+    </div>
+    <div class="grid g-4">
+      <div class="card-img lightbox-item" data-caption="Мерч и экипировка — шлем, перчатки, уход и аксессуары с символикой клана.">
+        <img src="assets/logo/patent-merch.jpg" alt="Мерч и экипировка ICLLIT">
+        <div class="card-title" style="font-size:13px">Мерч и экипировка</div>
+        <p class="card-text" style="font-size:11.5px">Шлем, перчатки, уход и аксессуары с символикой клана.</p>
+      </div>
+      <div class="card-img lightbox-item" data-caption="Автомобильный декор — ливреи, наклейки и знак на кузове.">
+        <img src="assets/logo/patent-cars.jpg" alt="Автомобили ICLLIT">
+        <div class="card-title" style="font-size:13px">Автомобильный декор</div>
+        <p class="card-text" style="font-size:11.5px">Ливреи, наклейки и знак на кузове.</p>
+      </div>
+      <div class="card-img lightbox-item" data-caption="Клановая одежда — худи и форма с логотипом ICLLIT.">
+        <img src="assets/logo/patent-people.jpg" alt="Участники ICLLIT в худи">
+        <div class="card-title" style="font-size:13px">Клановая одежда</div>
+        <p class="card-text" style="font-size:11.5px">Худи и форма с логотипом ICLLIT.</p>
+      </div>
+      <div class="card-img lightbox-item" data-caption="Цифровой значок — логотип для медиа, чатов и соцсетей.">
+        <img src="assets/logo/logo-text.jpg" alt="Цифровой логотип ICLLIT">
+        <div class="card-title" style="font-size:13px">Цифровой значок</div>
+        <p class="card-text" style="font-size:11.5px">Логотип для медиа, чатов и соцсетей.</p>
+      </div>
+    </div>
+  </article>
+
+</div>
+
+<!-- ЛАЙТБОКС -->
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-inner">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Закрыть">×</button>
+    <img id="lightboxImg" src="" alt="">
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <a class="logo" href="index.html"><img src="assets/logo/logo-text.jpg" alt="Логотип ICLLIT"></a>
+    <span class="footer-meta">FOUNDED BY KXAVIOR CALDERIS &amp; MANUEL TORRO SAEZ</span>
+    <span class="footer-meta">THE NIGHT HAS NO MASTER.</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+const lb = document.getElementById('lightbox');
+const lbImg = document.getElementById('lightboxImg');
+const lbCaption = document.getElementById('lightboxCaption');
+
+document.querySelectorAll('.lightbox-item').forEach(item => {
+  item.addEventListener('click', () => {
+    const img = item.querySelector('img');
+    lbImg.src = img.src;
+    lbImg.alt = img.alt;
+    lbCaption.textContent = item.dataset.caption || img.alt;
+    lb.classList.add('open');
+  });
+});
+
+document.getElementById('lightboxClose').addEventListener('click', () => lb.classList.remove('open'));
+lb.addEventListener('click', e => { if (e.target === lb) lb.classList.remove('open'); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+</script>
+</body>
+</html>

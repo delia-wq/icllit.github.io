@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Администрация — ICLLIT</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.admin-section{margin-top:26px}
+.admin-lines{display:flex;flex-direction:column;gap:28px;margin-top:22px}
+
+.admin-line{
+  position:relative;
+  display:flex;
+  align-items:center;
+  min-height:160px;
+}
+
+.admin-line::before{
+  content:"";
+  position:absolute;
+  left:0;
+  right:0;
+  top:50%;
+  transform:translateY(-50%);
+  height:96px;
+  z-index:0;
+  box-shadow:0 0 18px rgba(225,6,0,.25);
+}
+
+.admin-line.left::before{
+  background:linear-gradient(90deg,#0a0c10 0%,#0a0c10 45%,rgba(225,6,0,.35) 78%,rgba(225,6,0,.7) 100%);
+}
+
+.admin-line.right::before{
+  background:linear-gradient(270deg,#0a0c10 0%,#0a0c10 45%,rgba(225,6,0,.35) 78%,rgba(225,6,0,.7) 100%);
+}
+
+.admin-photo{
+  position:relative;
+  z-index:2;
+  width:150px;
+  height:150px;
+  border-radius:50%;
+  object-fit:cover;
+  border:0;
+  box-shadow:0 0 22px rgba(0,0,0,.8);
+  flex:0 0 150px;
+  background:#0a0c10;
+}
+
+.admin-photo.empty{
+  background:radial-gradient(circle at 50% 35%,rgba(120,0,0,.85),#2a0000 75%);
+  box-shadow:0 0 22px rgba(120,0,0,.55);
+}
+
+.admin-info{
+  position:relative;
+  z-index:1;
+  flex:1;
+  padding:0 30px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.admin-line.right .admin-info{text-align:right;align-items:flex-end}
+.admin-line.left .admin-info{text-align:left;align-items:flex-start}
+
+.admin-name{font-size:18px;font-weight:900;font-style:italic;letter-spacing:.06em;text-transform:uppercase;color:#fff}
+.admin-role{font-size:12px;color:var(--red-2);text-transform:uppercase;letter-spacing:.14em;margin-top:4px;font-weight:800}
+.admin-chat{font-size:12px;color:var(--muted);margin-top:5px}
+.admin-chat b{color:#fff}
+
+.admin-line.right{flex-direction:row-reverse}
+.admin-line.left{flex-direction:row}
+
+@media(max-width:760px){
+  .admin-line{flex-direction:column;align-items:flex-start;gap:12px;min-height:0}
+  .admin-line::before{
+    height:auto;
+    top:0;
+    bottom:0;
+    transform:none;
+    padding:80px 0;
+  }
+  .admin-line.left::before,
+  .admin-line.right::before{
+    background:linear-gradient(180deg,#0a0c10 0%,#0a0c10 45%,rgba(225,6,0,.35) 78%,rgba(225,6,0,.7) 100%);
+  }
+  .admin-photo{margin:14px 0 0 18px}
+  .admin-info{padding:0 18px 18px;text-align:left!important;align-items:flex-start!important}
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <a class="logo" href="index.html"><img src="assets/logo/logo-text.jpg" alt="Логотип ICLLIT"></a>
+    <nav class="nav">
+      <a href="index.html">Главная</a>
+      <a href="history.html">История</a>
+      <a href="patent.html">Патент</a>
+      <a href="rules.html">Правила</a>
+      <a href="chats.html">Чаты</a>
+      <a href="games.html">Игры</a>
+      <a href="contacts.html">Контакты</a>
+      <a href="admin.html" class="active">Администрация</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-bg" style="background-image:url('assets/bg/bg-city-01.jpg')"></div>
+  <div class="hero-content">
+    <div class="hero-kicker">ICLLIT <b>/</b> UNDERGROUND MOTOR SOCIETY</div>
+    <h1>Администрация <span>ICLLIT</span></h1>
+    <p class="hero-sub">Люди, которые держат порядок в клане и отвечают за жизнь чатов.</p>
+  </div>
+</section>
+
+<div class="wrap section">
+
+  <section class="admin-section">
+    <div class="panel-title">Чат GRIP</div>
+    <p class="panel-desc">Главный чат клана. Здесь находятся основатели и сооснователь.</p>
+    <div class="admin-lines">
+
+      <div class="admin-line right">
+        <img class="admin-photo" src="assets/people/xavior-01.jpg" alt="KXAVIOR Calderis — основатель">
+        <div class="admin-info">
+          <div class="admin-name">KXAVIOR CALDERIS</div>
+          <div class="admin-role">Основатель</div>
+          <div class="admin-chat">Чат: <b>GRIP</b></div>
+        </div>
+      </div>
+
+      <div class="admin-line left">
+        <img class="admin-photo" src="assets/people/torro-01.jpg" alt="Manuel Torro Saez — основатель">
+        <div class="admin-info">
+          <div class="admin-name">MANUEL TORRO SAEZ</div>
+          <div class="admin-role">Основатель</div>
+          <div class="admin-chat">Чат: <b>GRIP</b></div>
+        </div>
+      </div>
+
+      <div class="admin-line right">
+        <img class="admin-photo" src="assets/people/ray-01.jpg" alt="RAY — сооснователь">
+        <div class="admin-info">
+          <div class="admin-name">RAY</div>
+          <div class="admin-role">Сооснователь</div>
+          <div class="admin-chat">Чат: <b>GRIP</b></div>
+        </div>
+      </div>
+
+      <div class="admin-line left">
+        <div class="admin-photo empty" aria-label="Свободный слот"></div>
+        <div class="admin-info">
+          <div class="admin-name">NAME</div>
+          <div class="admin-role">Должность</div>
+          <div class="admin-chat">Чат: <b>GRIP</b></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="admin-section">
+    <div class="panel-title">Чат RIFT</div>
+    <p class="panel-desc">Чат новых маршрутов и проверки себя.</p>
+    <div class="admin-lines">
+
+      <div class="admin-line right">
+        <img class="admin-photo" src="assets/people/xavior-01.jpg" alt="KXAVIOR Calderis — основатель">
+        <div class="admin-info">
+          <div class="admin-name">KXAVIOR CALDERIS</div>
+          <div class="admin-role">Основатель</div>
+          <div class="admin-chat">Чат: <b>RIFT</b></div>
+        </div>
+      </div>
+
+      <div class="admin-line left">
+        <img class="admin-photo" src="assets/people/torro-01.jpg" alt="Manuel Torro Saez — основатель">
+        <div class="admin-info">
+          <div class="admin-name">MANUEL TORRO SAEZ</div>
+          <div class="admin-role">Основатель</div>
+          <div class="admin-chat">Чат: <b>RIFT</b></div>
+        </div>
+      </div>
+
+      <div class="admin-line right">
+        <div class="admin-photo empty" aria-label="Свободный слот"></div>
+        <div class="admin-info">
+          <div class="admin-name">NAME</div>
+          <div class="admin-role">Должность</div>
+          <div class="admin-chat">Чат: <b>RIFT</b></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="admin-section">
+    <div class="panel-title">Чат DRFT</div>
+    <p class="panel-desc">Чат стиля, тюнинга и контента.</p>
+    <div class="admin-lines">
+
+      <div class="admin-line right">
+        <img class="admin-photo" src="assets/people/xavior-01.jpg" alt="KXAVIOR Calderis — основатель">
+        <div class="admin-info">
+          <div class="admin-name">KXAVIOR CALDERIS</div>
+          <div class="admin-role">Основатель</div>
+          <div class="admin-chat">Чат: <b>DRFT</b></div>
+        </div>
+      </div>
+
+      <div class="admin-line left">
+        <img class="admin-photo" src="assets/people/torro-01.jpg" alt="Manuel Torro Saez — основатель">
+        <div class="admin-info">
+          <div class="admin-name">MANUEL TORRO SAEZ</div>
+          <div class="admin-role">Основатель</div>
+          <div class="admin-chat">Чат: <b>DRFT</b></div>
+        </div>
+      </div>
+
+      <div class="admin-line right">
+        <div class="admin-photo empty" aria-label="Свободный слот"></div>
+        <div class="admin-info">
+          <div class="admin-name">NAME</div>
+          <div class="admin-role">Должность</div>
+          <div class="admin-chat">Чат: <b>DRFT</b></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <a class="logo" href="index.html"><img src="assets/logo/logo-text.jpg" alt="Логотип ICLLIT"></a>
+    <span class="footer-meta">FOUNDED BY KXAVIOR CALDERIS &amp; MANUEL TORRO SAEZ</span>
+    <span class="footer-meta">THE NIGHT HAS NO MASTER.</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>

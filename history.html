@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>История клана — ICLLIT</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+.modal-overlay{position:fixed;inset:0;z-index:999;background:rgba(3,4,6,.86);backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.open{display:flex}
+.modal{position:relative;max-width:680px;width:100%;max-height:90vh;overflow-y:auto;background:linear-gradient(180deg,#101318,#0d1014);border:1px solid var(--red);box-shadow:0 0 40px rgba(225,6,0,.35);padding:26px 28px 24px;clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)}
+.modal::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--red);box-shadow:0 0 14px var(--red-glow)}
+.modal-close{position:absolute;top:12px;right:16px;z-index:3;background:rgba(10,12,16,.7);border:1px solid var(--line);color:var(--muted);font-size:22px;line-height:1;width:34px;height:34px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:color .2s,border-color .2s}
+.modal-close:hover{color:#fff;border-color:var(--red)}
+.modal-photo{width:100%;aspect-ratio:3 / 2;object-fit:cover;border:1px solid var(--line);margin-bottom:18px;filter:saturate(.9) contrast(1.08)}
+.modal-head{display:flex;gap:18px;align-items:center;margin-bottom:16px}
+.modal-head .modal-head-icon{width:74px;height:74px;object-fit:contain;border:1px solid var(--line);background:#0a0c10;padding:8px;flex:0 0 74px}
+.modal-head h3{font-size:22px;font-weight:900;font-style:italic;letter-spacing:.08em;text-transform:uppercase}
+.modal-head .role{font-size:12px;color:var(--red-2);text-transform:uppercase;letter-spacing:.12em;margin-top:4px}
+.modal-body{font-size:13.5px;color:var(--muted);line-height:1.65}
+.modal-body p + p{margin-top:12px}
+.modal-body b{color:var(--txt)}
+.modal-body .chat-branch{margin-top:14px;padding:12px 14px;background:rgba(10,12,16,.7);border-left:3px solid var(--red)}
+.modal-body .chat-branch b{display:block;margin-bottom:4px;color:#fff;font-style:italic;letter-spacing:.06em}
+.modal-body .chat-final{margin-top:16px;padding-top:12px;border-top:1px solid var(--line-soft);color:var(--txt);font-weight:800;font-style:italic;letter-spacing:.08em}
+
+/* Основатели: модалка без маленькой аватарки */
+.founder-modal .modal-head{padding-bottom:12px;border-bottom:1px solid var(--line-soft)}
+.founder-modal .modal-body p:first-child{margin-top:0}
+.founder-modal .modal-quote{
+  margin-top:16px;padding:12px 14px;border-left:3px solid var(--red);
+  background:rgba(10,12,16,.7);font-style:italic;color:var(--txt);
+}
+
+.gallery-wrap{position:relative}
+.gallery{display:flex;gap:10px;overflow-x:auto;scroll-behavior:smooth;padding-bottom:8px;scrollbar-width:thin;scrollbar-color:var(--red) #0a0c10}
+.gallery::-webkit-scrollbar{height:8px}
+.gallery::-webkit-scrollbar-track{background:#0a0c10}
+.gallery::-webkit-scrollbar-thumb{background:var(--red);border-radius:4px}
+.gallery img{flex:0 0 240px;width:240px;height:150px;object-fit:cover;filter:saturate(.8) brightness(.85);border:1px solid var(--line-soft);transition:.3s;cursor:pointer;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.gallery img:hover{filter:saturate(1) brightness(1);border-color:var(--red);transform:scale(1.03)}
+.gallery-nav{display:flex;justify-content:flex-end;gap:8px;margin-bottom:10px}
+.gallery-nav button{width:38px;height:38px;background:rgba(10,12,16,.8);border:1px solid var(--line);color:var(--muted);font-size:18px;line-height:1;cursor:pointer;transition:.2s;clip-path:polygon(6px 0,100% 0,100% calc(100% - 6px),calc(100% - 6px) 100%,0 100%,0 6px)}
+.gallery-nav button:hover{border-color:var(--red);color:#fff;background:rgba(225,6,0,.2)}
+.stage-label{font-size:12px;font-weight:900;font-style:italic;color:var(--red-2);letter-spacing:.08em;text-transform:uppercase}
+
+/* Лайтбокс для галереи */
+.lightbox{position:fixed;inset:0;z-index:1000;background:rgba(3,4,6,.92);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:30px}
+.lightbox.open{display:flex}
+.lightbox-inner{position:relative;max-width:1100px;width:100%;background:linear-gradient(180deg,#101318,#0d1014);border:1px solid var(--red);box-shadow:0 0 50px rgba(225,6,0,.4);padding:16px;clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)}
+.lightbox-inner img{width:100%;max-height:75vh;object-fit:contain;display:block;border:1px solid var(--line);background:#0a0c10}
+.lightbox-close{position:absolute;top:-14px;right:-14px;z-index:2;width:36px;height:36px;border:1px solid var(--red);background:#0a0c10;color:#fff;font-size:22px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.lightbox-close:hover{background:var(--red)}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <a class="logo" href="index.html"><img src="assets/logo/logo-text.jpg" alt="Логотип ICLLIT"></a>
+    <nav class="nav">
+      <a href="index.html">Главная</a>
+      <a href="history.html" class="active">История</a>
+      <a href="patent.html">Патент</a>
+      <a href="rules.html">Правила</a>
+      <a href="chats.html">Чаты</a>
+      <a href="games.html">Игры</a>
+      <a href="contacts.html">Контакты</a>
+      <a href="admin.html">Администрация</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-bg" style="background-image:url('assets/bg/bg-city-01.jpg')"></div>
+  <div class="hero-content">
+    <div class="hero-kicker">ICLLIT <b>/</b> UNDERGROUND MOTOR SOCIETY</div>
+    <h1>История <span>клана</span></h1>
+    <p class="hero-sub">О происхождении, идентичности и пути роста ICLLIT — от первых заездов до полноценного сообщества.</p>
+    <a href="#history-content" class="btn">Наш путь <span class="arrow">→</span></a>
+  </div>
+</section>
+
+<div class="wrap section" id="history-content">
+
+  <div class="grid" style="grid-template-columns:1fr 1.65fr;gap:18px;align-items:stretch">
+    <article class="card-img" style="min-height:280px">
+      <img src="assets/bg/bg-city-02.jpg" alt="Ночной город с башней — истоки ICLLIT">
+      <div class="card-title">Истоки ICLLIT</div>
+      <p class="card-text">Ежегодно на улицах Сольвейна проходили заезды, о которых не писали в газетах. С наступлением темноты асфальт становился чем-то большим, чем просто дорогой. Ксавиор Кальдерис первым пошёл против всех и вместе с Мануэлем Торро Саезом основал клан ICLLIT — со своими правилами и своей дорогой.</p>
+      <button type="button" class="btn btn-sm" style="margin-top:12px;width:max-content" data-modal="modal-clan">Подробнее о клане <span class="arrow">→</span></button>
+    </article>
+
+    <article class="panel">
+      <div class="panel-title">Ключевые этапы развития</div>
+      <p class="panel-desc">Путь от улицы до структуры — без дат, только по делу.</p>
+      <div class="timeline" style="margin-top:18px;grid-template-columns:repeat(5,1fr);gap:8px">
+        <div class="tl-item" style="padding:11px"><div class="stage-label">Улица</div><h4 style="font-size:11px">Сольвейн</h4><p style="font-size:10.5px">Ночные заезды, свои правила и первые споры.</p></div>
+        <div class="tl-item" style="padding:11px"><div class="stage-label">Основание</div><h4 style="font-size:11px">Ксавиор и Мануэль</h4><p style="font-size:10.5px">Имя ICLLIT, первые договорённости и кодекс.</p></div>
+        <div class="tl-item" style="padding:11px"><div class="stage-label">Рост</div><h4 style="font-size:11px">Новые люди</h4><p style="font-size:10.5px">Механики, гонщики, дрифтеры — свои в клане.</p></div>
+        <div class="tl-item" style="padding:11px"><div class="stage-label">Структура</div><h4 style="font-size:11px">Три чата</h4><p style="font-size:10.5px">GRIP, RIFT и DRFT — три направления одного клана.</p></div>
+        <div class="tl-item" style="padding:11px"><div class="stage-label">Сейчас</div><h4 style="font-size:11px">Свой уровень</h4><p style="font-size:10.5px">Клан растёт и живёт по своим правилам.</p></div>
+      </div>
+    </article>
+  </div>
+
+  <div class="grid g-2" style="margin-top:18px">
+    <article class="panel">
+      <div class="panel-title">Основатели</div>
+      <p class="panel-desc">Люди, с которых началась история ICLLIT.</p>
+      <div class="grid g-2" style="margin-top:16px">
+        <div class="person">
+          <img class="portrait" src="assets/people/xavior-01.jpg" alt="KXAVIOR — основатель ICLLIT">
+          <div>
+            <h4>KXAVIOR</h4><div class="role">Основатель</div>
+            <p>Инициатор создания клана. Стратег, организатор и хранитель идеи ICLLIT.</p>
+            <button type="button" class="btn btn-sm" data-modal="modal-xavior">Профиль <span class="arrow">→</span></button>
+          </div>
+        </div>
+        <div class="person">
+          <img class="portrait" src="assets/people/torro-01.jpg" alt="MANUEL — основатель ICLLIT">
+          <div>
+            <h4>MANUEL</h4><div class="role">Основатель</div>
+            <p>Отвечает за развитие сообщества, дисциплину и внутреннюю структуру.</p>
+            <button type="button" class="btn btn-sm" data-modal="modal-manuel">Профиль <span class="arrow">→</span></button>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <article class="panel">
+      <div class="panel-title">Ценности клана</div>
+      <p class="panel-desc">Принципы, которые определяют ICLLIT и каждого его участника.</p>
+      <div class="grid g-5" style="margin-top:16px;gap:8px">
+        <div class="tile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><h4>Скорость</h4><p>Стремление к прогрессу.</p></div>
+        <div class="tile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="8" r="3"/><circle cx="16" cy="9" r="2.5"/></svg><h4>Единство</h4><p>Сильное сообщество.</p></div>
+        <div class="tile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/></svg><h4>Дисциплина</h4><p>Порядок и правила.</p></div>
+        <div class="tile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19V5M4 19h16M7 15l4-5 3 3 5-7"/></svg><h4>Развитие</h4><p>Постоянный рост.</p></div>
+        <div class="tile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22c4 0 7-3 7-7 0-4-3-6-3-9 0-2-2-4-4-4S8 4 8 6c0 3-3 5-3 9 0 4 3 7 7 7z"/></svg><h4>Культура</h4><p>Свой стиль и философия.</p></div>
+      </div>
+    </article>
+  </div>
+
+  <article class="panel" style="margin-top:18px">
+    <div class="panel-title">Галерея истории</div>
+    <p class="panel-desc">Ключевые моменты, люди и атмосфера пути ICLLIT.</p>
+    <div class="gallery-wrap">
+      <div class="gallery-nav">
+        <button type="button" id="gal-prev" aria-label="Назад">←</button>
+        <button type="button" id="gal-next" aria-label="Вперёд">→</button>
+      </div>
+      <div class="gallery" id="history-gallery">
+        <img src="assets/bg/bg-duo-back.jpg" alt="Дуэт со спины на фоне города">
+        <img src="assets/bg/bg-bridge.jpg" alt="Ночной мост">
+        <img src="assets/bg/bg-dark-location.jpg" alt="Тёмная локация">
+        <img src="assets/people/hist-garage-01.jpg" alt="Девушки ICLLIT у открытого капота">
+        <img src="assets/people/hist-garage-02.jpg" alt="Участники ICLLIT в гараже">
+        <img src="assets/people/hist-garage-03.jpg" alt="Участники ICLLIT в гараже">
+        <img src="assets/people/hist-garage-04.jpg" alt="Девушки ICLLIT со шлемом">
+      </div>
+    </div>
+  </article>
+
+</div>
+
+<!-- МОДАЛЬНОЕ ОКНО: О КЛАНЕ -->
+<div class="modal-overlay" id="modal-clan">
+  <div class="modal">
+    <button type="button" class="modal-close" aria-label="Закрыть">×</button>
+    <div class="modal-head">
+      <img class="modal-head-icon" src="assets/logo/sign-red.jpg" alt="Знак ICLLIT">
+      <div><h3>История ICLLIT</h3><div class="role">Underground Motor Society</div></div>
+    </div>
+    <div class="modal-body">
+      <p>Ежегодно на улицах Сольвейна проходили заезды, о которых не писали в газетах. Все знали: с наступлением темноты асфальт становится чем-то большим, чем просто дорогой. Но даже в этой ночи были свои правила.</p>
+      <p>Конечно, были и те, кому эти правила не нравились. <b>Ксавиор Кальдерис</b> стал первым, кто высказал своё мнение, идя против всех. В своих кругах его называли <b>Монстр</b>, пока для чужих он оставался глупцом. Ксавиор хотел создать собственный клан — со своими правилами на дорогах. Но никто не собирался его поддерживать, кроме одного. <b>Мануэля Торро Саеза</b>. Так они и стали основателями клана.</p>
+      <p>Долгое время их было всего двое. Они не искали сторонников — они искали тех, кто слышит дорогу так же, как они. Первые ночные выезды, первые споры о правилах, первые имена, выжженные на асфальте. Так родилось имя <b>ICLLIT</b>.</p>
+      <p>Шли месяцы. К клану присоединялись новые люди: механики, гонщики, дрифтеры, те, кто жил ночью и считал скорость языком. Сообщество росло, и стало ясно: одним направлением всех не удержать. Так ICLLIT разделился на <b>три чата</b> — у каждого свой характер, но одна кровь и одна дорога.</p>
+      <div class="chat-branch"><b>GRIP.</b> Главный чат. Здесь есть все: новости, планы, координация, поддержка своих. Здесь всегда знают, что происходит внутри ICLLIT, и решают, кто и когда выходит на дорогу.</div>
+      <div class="chat-branch"><b>RIFT.</b> Здесь проверяют кто готов выйти за пределы привычного маршрута и ответить ночи. Здесь ищут новые пути, проверяют обстановку и первыми идут туда, где ещё никто не был.</div>
+      <div class="chat-branch"><b>DRFT.</b> Этот чат-лицо клана: тюнинг, дрифт, эстетика, контент и всё, что делает ICLLIT узнаваемым на дорогах. Здесь машина становится продолжением личности, а трассы — холстом.</div>
+      <p>Мы не нарушаем правила, но и не признаем чужие. Свои правила мы соблюдаем всегда и везде. Это дело принципа.</p>
+      <div class="chat-final">Три чата. Одна организация. Одна дорога.<br>ONE NAME. ONE ROAD.</div>
+    </div>
+  </div>
+</div>
+
+<!-- МОДАЛЬНОЕ ОКНО: KXAVIOR (без маленькой аватарки) -->
+<div class="modal-overlay" id="modal-xavior">
+  <div class="modal founder-modal">
+    <button type="button" class="modal-close" aria-label="Закрыть">×</button>
+    <img class="modal-photo" src="assets/people/xavior-foundermodal.jpg" alt="KXAVIOR — основатель ICLLIT">
+    <div class="modal-head">
+      <div><h3>KXAVIOR CALDERIS</h3><div class="role">Основатель</div></div>
+    </div>
+    <div class="modal-body">
+      <p><b>Путь в клане:</b> с первых ночных выездов в Сольвейне — до создания ICLLIT. Тот, кто первым пошёл против чужих правил и не стал оглядываться.</p>
+      <p><b>Принцип:</b> решения принимаются один раз и не обсуждаются за спиной.</p>
+      <p><b>Стиль:</b> холодная голова, минимум слов, максимум дела.</p>
+      <div class="modal-quote">«Если дорога не твоя — не выезжай на неё.»</div>
+    </div>
+  </div>
+</div>
+
+<!-- МОДАЛЬНОЕ ОКНО: MANUEL (без маленькой аватарки) -->
+<div class="modal-overlay" id="modal-manuel">
+  <div class="modal founder-modal">
+    <button type="button" class="modal-close" aria-label="Закрыть">×</button>
+    <img class="modal-photo" src="assets/people/manuel-foundermodal.jpg" alt="MANUEL — основатель ICLLIT">
+    <div class="modal-head">
+      <div><h3>MANUEL TORRO SAEZ</h3><div class="role">Основатель</div></div>
+    </div>
+    <div class="modal-body">
+      <p><b>Путь в клане:</b> второй, кто встал рядом, когда остальные молчали. С него началась внутренняя структура ICLLIT — дисциплина, порядок и координация.</p>
+      <p><b>Принцип:</b> порядок в клане важнее личных амбиций.</p>
+      <p><b>Стиль:</b> собранный, практичный, требовательный к своим и к себе.</p>
+      <div class="modal-quote">«Клан — это не те, кто рядом на старте. Это те, кто рядом на финише.»</div>
+    </div>
+  </div>
+</div>
+
+<!-- ЛАЙТБОКС ДЛЯ ГАЛЕРЕИ -->
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-inner">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Закрыть">×</button>
+    <img id="lightboxImg" src="" alt="">
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <a class="logo" href="index.html"><img src="assets/logo/logo-text.jpg" alt="Логотип ICLLIT"></a>
+    <span class="footer-meta">FOUNDED BY KXAVIOR CALDERIS &amp; MANUEL TORRO SAEZ</span>
+    <span class="footer-meta">THE NIGHT HAS NO MASTER.</span>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+<script>
+document.querySelectorAll('[data-modal]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const modal = document.getElementById(btn.dataset.modal);
+    if (modal) modal.classList.add('open');
+  });
+});
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', e => { if (e.target === overlay) overlay.classList.remove('open'); });
+  const closeBtn = overlay.querySelector('.modal-close');
+  if (closeBtn) closeBtn.addEventListener('click', () => overlay.classList.remove('open'));
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.modal-overlay.open').forEach(m => m.classList.remove('open')); });
+
+const gal = document.getElementById('history-gallery');
+const prevBtn = document.getElementById('gal-prev');
+const nextBtn = document.getElementById('gal-next');
+if (gal && prevBtn && nextBtn) {
+  const step = 260;
+  prevBtn.addEventListener('click', () => gal.scrollBy({ left: -step, behavior: 'smooth' }));
+  nextBtn.addEventListener('click', () => gal.scrollBy({ left: step, behavior: 'smooth' }));
+}
+
+const lb = document.getElementById('lightbox');
+const lbImg = document.getElementById('lightboxImg');
+
+document.querySelectorAll('#history-gallery img').forEach(img => {
+  img.addEventListener('click', () => {
+    lbImg.src = img.src;
+    lbImg.alt = img.alt;
+    lb.classList.add('open');
+  });
+});
+
+document.getElementById('lightboxClose').addEventListener('click', () => lb.classList.remove('open'));
+lb.addEventListener('click', e => { if (e.target === lb) lb.classList.remove('open'); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('open'); });
+</script>
+</body>
+</html>

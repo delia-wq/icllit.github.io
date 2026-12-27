@@ -149,8 +149,14 @@ button,input,select,textarea{font-family:inherit}
 .card-img > *{position:relative;z-index:2}
 .card-title{font-size:16px;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:.05em}
 .card-text{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:6px}
+
+/* Бейдж — правый верхний угол */
 .card-badge{
-  position:absolute;top:12px;right:12px;z-index:3;
+  position:absolute !important;
+  top:12px !important;
+  right:12px !important;
+  left:auto !important;
+  z-index:3;
   font-size:10px;font-weight:800;font-style:italic;letter-spacing:.16em;text-transform:uppercase;
   border:1px solid var(--red);color:#fff;background:rgba(225,6,0,.22);
   padding:4px 9px;transform:skewX(-12deg);
@@ -330,7 +336,6 @@ button,input,select,textarea{font-family:inherit}
   .logo img{height:26px}
   .header-right{display:none}
 
-  /* Шапка — горизонтальная лента */
   .nav{
     flex:1;
     justify-content:flex-start;
@@ -377,6 +382,14 @@ button,input,select,textarea{font-family:inherit}
   .footer .logo img{height:22px}
 
   .modal,.games-modal,.lightbox-inner{padding:18px 16px}
+
+  .card-badge{
+    top:8px !important;
+    right:8px !important;
+    left:auto !important;
+    font-size:9px;
+    padding:3px 7px;
+  }
 }
 
 @media(max-width:520px){
@@ -400,12 +413,4 @@ button,input,select,textarea{font-family:inherit}
   .stat small{font-size:10.5px}
   .gallery img{height:120px}
   .footer-meta{font-size:10.5px;letter-spacing:.12em}
-
-  /* Бейдж меньше и не перекрывает */
-  .card-badge{
-    font-size:9px;
-    padding:3px 7px;
-    top:8px;
-    right:8px;
-  }
 }

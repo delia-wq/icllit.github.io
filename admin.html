@@ -5,62 +5,81 @@
 <title>Администрация — ICLLIT</title>
 <link rel="stylesheet" href="css/style.css">
 <style>
-.admin-section{margin-top:26px}
+.admin-section{margin-top:36px}
 .admin-lines{display:flex;flex-direction:column;gap:28px;margin-top:22px}
 
+/* Крупный разделитель чата */
+.chat-divider{
+  position:relative;
+  display:flex;
+  align-items:center;
+  gap:16px;
+  padding:14px 20px 14px 22px;
+  background:linear-gradient(90deg,rgba(225,6,0,.22),rgba(10,12,16,.9) 55%,rgba(10,12,16,.9));
+  border:1px solid rgba(225,6,0,.55);
+  box-shadow:0 0 26px rgba(225,6,0,.25);
+  clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);
+}
+.chat-divider::before{
+  content:"";
+  position:absolute;left:0;top:0;bottom:0;width:5px;
+  background:var(--red);
+  box-shadow:0 0 16px var(--red-glow);
+}
+.chat-divider .chat-label{
+  font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--red-2);
+  font-weight:800;font-style:italic;
+}
+.chat-divider .chat-name{
+  font-size:26px;font-weight:900;font-style:italic;text-transform:uppercase;
+  letter-spacing:.08em;color:#fff;
+  text-shadow:0 0 18px rgba(225,6,0,.35);
+}
+.chat-divider .chat-desc{
+  margin-left:auto;font-size:12px;color:var(--muted);max-width:360px;text-align:right;
+}
+@media(max-width:760px){
+  .chat-divider{flex-direction:column;align-items:flex-start;gap:6px;padding:14px 16px 14px 18px}
+  .chat-divider .chat-name{font-size:20px}
+  .chat-divider .chat-desc{margin-left:0;text-align:left;max-width:100%}
+}
+
+/* Линии администрации */
 .admin-line{
   position:relative;
   display:flex;
   align-items:center;
   min-height:160px;
 }
-
 .admin-line::before{
   content:"";
   position:absolute;
-  left:0;
-  right:0;
-  top:50%;
-  transform:translateY(-50%);
-  height:96px;
-  z-index:0;
+  left:0;right:0;top:50%;transform:translateY(-50%);
+  height:96px;z-index:0;
   box-shadow:0 0 18px rgba(225,6,0,.25);
 }
-
 .admin-line.left::before{
   background:linear-gradient(90deg,#0a0c10 0%,#0a0c10 45%,rgba(225,6,0,.35) 78%,rgba(225,6,0,.7) 100%);
 }
-
 .admin-line.right::before{
   background:linear-gradient(270deg,#0a0c10 0%,#0a0c10 45%,rgba(225,6,0,.35) 78%,rgba(225,6,0,.7) 100%);
 }
 
 .admin-photo{
-  position:relative;
-  z-index:2;
-  width:150px;
-  height:150px;
-  border-radius:50%;
-  object-fit:cover;
-  border:0;
+  position:relative;z-index:2;
+  width:150px;height:150px;border-radius:50%;
+  object-fit:cover;border:0;
   box-shadow:0 0 22px rgba(0,0,0,.8);
-  flex:0 0 150px;
-  background:#0a0c10;
+  flex:0 0 150px;background:#0a0c10;
 }
-
 .admin-photo.empty{
   background:radial-gradient(circle at 50% 35%,rgba(120,0,0,.85),#2a0000 75%);
   box-shadow:0 0 22px rgba(120,0,0,.55);
 }
 
 .admin-info{
-  position:relative;
-  z-index:1;
-  flex:1;
-  padding:0 30px;
-  display:flex;
-  flex-direction:column;
-  justify-content:center;
+  position:relative;z-index:1;flex:1;padding:0 30px;
+  display:flex;flex-direction:column;justify-content:center;
 }
 .admin-line.right .admin-info{text-align:right;align-items:flex-end}
 .admin-line.left .admin-info{text-align:left;align-items:flex-start}
@@ -76,11 +95,7 @@
 @media(max-width:760px){
   .admin-line{flex-direction:column;align-items:flex-start;gap:12px;min-height:0}
   .admin-line::before{
-    height:auto;
-    top:0;
-    bottom:0;
-    transform:none;
-    padding:80px 0;
+    height:auto;top:0;bottom:0;transform:none;padding:80px 0;
   }
   .admin-line.left::before,
   .admin-line.right::before{
@@ -120,9 +135,13 @@
 
 <div class="wrap section">
 
+  <!-- GRIP -->
   <section class="admin-section">
-    <div class="panel-title">Чат GRIP</div>
-    <p class="panel-desc">Главный чат клана. Здесь находятся основатели и сооснователь.</p>
+    <div class="chat-divider">
+      <span class="chat-label">Чат</span>
+      <span class="chat-name">GRIP</span>
+      <span class="chat-desc">Главный чат клана. Здесь находятся основатели, сооснователь и основная администрация.</span>
+    </div>
     <div class="admin-lines">
 
       <div class="admin-line right">
@@ -153,6 +172,42 @@
       </div>
 
       <div class="admin-line left">
+        <img class="admin-photo" src="assets/people/loli.jpg" alt="Loli — старший админ">
+        <div class="admin-info">
+          <div class="admin-name">LOLI</div>
+          <div class="admin-role">Старший админ</div>
+          <div class="admin-chat">Чат: <b>GRIP</b></div>
+        </div>
+      </div>
+
+      <div class="admin-line right">
+        <img class="admin-photo" src="assets/people/saymon.jpg" alt="Saymon — админ по видео">
+        <div class="admin-info">
+          <div class="admin-name">SAYMON</div>
+          <div class="admin-role">Админ по видео</div>
+          <div class="admin-chat">Чат: <b>GRIP</b></div>
+        </div>
+      </div>
+
+      <div class="admin-line left">
+        <img class="admin-photo" src="assets/people/kai.jpg" alt="Kai — админ по нью">
+        <div class="admin-info">
+          <div class="admin-name">KAI</div>
+          <div class="admin-role">Админ по нью</div>
+          <div class="admin-chat">Чат: <b>GRIP</b></div>
+        </div>
+      </div>
+
+      <div class="admin-line right">
+        <img class="admin-photo" src="assets/people/sien.jpg" alt="Sien — админ по активу">
+        <div class="admin-info">
+          <div class="admin-name">SIEN</div>
+          <div class="admin-role">Админ по активу</div>
+          <div class="admin-chat">Чат: <b>GRIP</b></div>
+        </div>
+      </div>
+
+      <div class="admin-line left">
         <div class="admin-photo empty" aria-label="Свободный слот"></div>
         <div class="admin-info">
           <div class="admin-name">NAME</div>
@@ -164,9 +219,13 @@
     </div>
   </section>
 
+  <!-- RIFT -->
   <section class="admin-section">
-    <div class="panel-title">Чат RIFT</div>
-    <p class="panel-desc">Чат новых маршрутов и проверки себя.</p>
+    <div class="chat-divider">
+      <span class="chat-label">Чат</span>
+      <span class="chat-name">RIFT</span>
+      <span class="chat-desc">Чат новых маршрутов и проверки себя.</span>
+    </div>
     <div class="admin-lines">
 
       <div class="admin-line right">
@@ -199,9 +258,13 @@
     </div>
   </section>
 
+  <!-- DRFT -->
   <section class="admin-section">
-    <div class="panel-title">Чат DRFT</div>
-    <p class="panel-desc">Чат стиля, тюнинга и контента.</p>
+    <div class="chat-divider">
+      <span class="chat-label">Чат</span>
+      <span class="chat-name">DRFT</span>
+      <span class="chat-desc">Чат стиля, тюнинга и контента.</span>
+    </div>
     <div class="admin-lines">
 
       <div class="admin-line right">
